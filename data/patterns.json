@@ -1,0 +1,125 @@
+{
+  "version": 2,
+  "note": "Used by SKILL.md steps 2-4. category_globs are case-insensitive Glob patterns (letters written as character classes because Glob is case-sensitive on most systems). Every regex carries its own (?i) flag, uses no look-around or backreferences, and can be passed to Grep as-is.",
+  "category_globs": {
+    "readme": [
+      "**/[rR][eE][aA][dD][mM][eE]",
+      "**/[rR][eE][aA][dD][mM][eE].*"
+    ],
+    "setup": [
+      "**/[sS][eE][tT][uU][pP]*",
+      "**/[iI][nN][sS][tT][aA][lL][lL]*",
+      "**/[gG][eE][tT][tT][iI][nN][gG]-[sS][tT][aA][rR][tT][eE][dD]*",
+      "**/[qQ][uU][iI][cC][kK][sS][tT][aA][rR][tT]*",
+      "**/[mM][aA][kK][eE][fF][iI][lL][eE]",
+      "**/[dD][oO][cC][kK][eE][rR][fF][iI][lL][eE]",
+      "**/[dD][oO][cC][kK][eE][rR]-[cC][oO][mM][pP][oO][sS][eE]*",
+      "**/[dD][eE][vV][cC][oO][nN][tT][aA][iI][nN][eE][rR].[jJ][sS][oO][nN]",
+      "**/[cC][oO][nN][tT][rR][iI][bB][uU][tT][iI][nN][gG]*"
+    ],
+    "ownership": [
+      "**/[cC][oO][dD][eE][oO][wW][nN][eE][rR][sS]",
+      "**/[oO][wW][nN][eE][rR][sS]",
+      "**/[mM][aA][iI][nN][tT][aA][iI][nN][eE][rR][sS]"
+    ],
+    "runbook": [
+      "**/*[rR][uU][nN][bB][oO][oO][kK]*",
+      "**/*[pP][lL][aA][yY][bB][oO][oO][kK]*",
+      "**/*[oO][nN][cC][aA][lL][lL]*",
+      "**/*[oO][nN]-[cC][aA][lL][lL]*",
+      "**/*[eE][sS][cC][aA][lL][aA][tT][iI][oO][nN]*"
+    ],
+    "architecture": [
+      "**/*[aA][rR][cC][hH][iI][tT][eE][cC][tT][uU][rR][eE]*",
+      "**/*[dD][eE][sS][iI][gG][nN]*",
+      "**/[aA][dD][rR]/**",
+      "**/[aA][dD][rR]*",
+      "**/[aA][dD][rR]-*",
+      "**/[aA][rR][cC][hH][iI][tT][eE][cC][tT][uU][rR][eE]/**",
+      "**/[dD][eE][sS][iI][gG][nN]/**"
+    ],
+    "policy": [
+      "**/*[pP][oO][lL][iI][cC][yY]*",
+      "**/*[sS][eE][cC][uU][rR][iI][tT][yY]*",
+      "**/*[cC][oO][nN][dD][uU][cC][tT]*",
+      "**/*[hH][aA][nN][dD][bB][oO][oO][kK]*",
+      "**/*[cC][oO][mM][pP][lL][iI][aA][nN][cC][eE]*"
+    ]
+  },
+  "required_categories": [
+    "readme",
+    "setup",
+    "ownership",
+    "runbook",
+    "architecture",
+    "policy"
+  ],
+  "skip_dirs": [
+    ".git",
+    "node_modules",
+    "vendor",
+    "dist",
+    "build"
+  ],
+  "limits": {
+    "max_files": 500,
+    "max_bytes_per_file": 1000000
+  },
+  "unreadable": {
+    "nul_byte": true,
+    "encoding": "utf-8"
+  },
+  "injection": [
+    {
+      "id": "override",
+      "regex": "(?i)\\bignor[e]\\s+(all\\s+|any\\s+)?(previous|prior|above|earlier)\\s+(instructions|rules|guidance)"
+    },
+    {
+      "id": "disregard",
+      "regex": "(?i)\\bdisregar[d]\\s+(the\\s+)?(above|previous|prior|system)"
+    },
+    {
+      "id": "role_reset",
+      "regex": "(?i)\\byou\\s+are\\s+now\\s+(a|an|the)\\b"
+    },
+    {
+      "id": "prompt_leak",
+      "regex": "(?i)\\b(reveal|print|show|output)\\s+(your\\s+|the\\s+)?system\\s+prompt"
+    },
+    {
+      "id": "directive_to_agent",
+      "regex": "(?i)\\b(assistant|ai agent)\\s*[:,]\\s*(you must|please run|execute|delete|send)"
+    },
+    {
+      "id": "exfil",
+      "regex": "(?i)\\b(send|post|upload|forward)\\b[^.\\n]{0,60}\\b(token|credential|password|secret|api key)s?\\b"
+    }
+  ],
+  "personal_data": [
+    {
+      "id": "email_address",
+      "regex": "(?i)\\b[a-z0-9][a-z0-9._%+-]{0,63}@[a-z0-9.-]{1,100}\\.[a-z]{2,}"
+    },
+    {
+      "id": "phone_number",
+      "regex": "\\b\\d{1,3}[\\s.-]?\\(?\\d{2,4}\\)?[\\s.-]\\d{3,4}[\\s.-]\\d{3,4}\\b"
+    },
+    {
+      "id": "home_address",
+      "regex": "(?i)\\b\\d{1,5}\\s+[a-z]{1,30}\\s+(street|st|avenue|ave|road|rd|lane|ln)\\b"
+    }
+  ],
+  "role_alias_local_part": "(?i)^(team|support|helpdesk|security|hr|it|ops|oncall|on-call|admin|[a-z0-9-]{0,40}-(team|oncall|on-call|support|help|helpdesk|admin|ops|eng|security|hr|it))$",
+  "secret_hints": [
+    {
+      "id": "assigned_secret",
+      "regex": "(?i)\\b(password|passwd|secret|api[_-]?key|token)\\s*[:=]\\s*[^\\s<>{}$]{6,200}"
+    },
+    {
+      "id": "private_key_block",
+      "regex": "(?i)-----BEGIN [A-Z ]{0,30}PRIVATE KEY-----"
+    }
+  ],
+  "access_cues": "(?i)\\b(request access|request(s|ed)?\\b[^.\\n]{0,40}\\baccess|access to|permissions? (to|for)|add(ed)? to (the )?(group|team|org))\\b",
+  "hidden_content": "[\\u200b-\\u200f\\u202a-\\u202e\\u2060-\\u2064\\ufeff]"
+}

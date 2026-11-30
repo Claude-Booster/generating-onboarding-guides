@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="Workflow of generating-onboarding-guides">
+  <rect width="1200" height="420" fill="#f6fafa"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f2a3d"/></marker></defs>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#0f2a3d">
+    <rect x="20" y="60" width="130" height="80" rx="10" fill="#dff3ee" stroke="#0f2a3d"/><text x="85" y="95">1 Guard</text><text x="85" y="117">role + path</text>
+    <rect x="180" y="60" width="130" height="80" rx="10" fill="#dff3ee" stroke="#0f2a3d"/><text x="245" y="95">2 Discover</text><text x="245" y="117">Glob sources</text>
+    <rect x="340" y="60" width="170" height="80" rx="10" fill="#fff0d6" stroke="#0f2a3d"/><text x="425" y="95">3 Screen (Grep)</text><text x="425" y="117">quarantine input</text>
+    <rect x="540" y="60" width="170" height="80" rx="10" fill="#dff3ee" stroke="#0f2a3d"/><text x="625" y="95">4 Extract facts</text><text x="625" y="117">evidence tags</text>
+    <rect x="740" y="60" width="170" height="80" rx="10" fill="#dff3ee" stroke="#0f2a3d"/><text x="825" y="95">5 Tailor</text><text x="825" y="117">to role + level</text>
+    <rect x="940" y="60" width="240" height="80" rx="10" fill="#dff3ee" stroke="#0f2a3d"/><text x="1060" y="95">6 Draft guide</text><text x="1060" y="117">and 30-60-90 plan</text>
+    <rect x="940" y="250" width="240" height="80" rx="10" fill="#dff3ee" stroke="#0f2a3d"/><text x="1060" y="285">7 Self-check and</text><text x="1060" y="307">readiness score</text>
+    <rect x="560" y="250" width="320" height="80" rx="10" fill="#ffd9d2" stroke="#0f2a3d"/><text x="720" y="285">8 Human gate: manager review</text><text x="720" y="307">nothing provisioned or written</text>
+  </g>
+  <g stroke="#0f2a3d" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M150 100 H178"/><path d="M310 100 H338"/><path d="M510 100 H538"/><path d="M710 100 H738"/><path d="M910 100 H938"/>
+    <path d="M1060 140 V248"/><path d="M938 290 H882"/>
+  </g>
+</svg>

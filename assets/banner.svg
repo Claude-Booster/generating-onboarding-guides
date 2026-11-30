@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="generating-onboarding-guides banner">
+  <rect width="1200" height="300" fill="#0f2a3d"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#ffffff">
+    <text x="60" y="120" font-size="52" font-weight="700">generating-onboarding-guides</text>
+    <text x="60" y="175" font-size="26" fill="#bfe3dc">Cited, role-specific onboarding guides and 30-60-90 plans</text>
+    <text x="60" y="225" font-size="20" fill="#bfe3dc">Read-only. Gaps labelled, never invented. Human review before sharing.</text>
+  </g>
+  <rect x="60" y="250" width="1080" height="8" rx="4" fill="#2fb59a"/>
+</svg>
