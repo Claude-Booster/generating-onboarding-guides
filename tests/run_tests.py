@@ -57,10 +57,19 @@ def frontmatter(text):
     return m.group(1) if m else None
 
 
+# Hardening files are repository tooling, not part of the skill (see the submission set).
+REPO_INFRA_DIRS = {".git", ".githooks", ".github"}
+REPO_INFRA_FILES = {".gitignore", "CLAUDE.md"}
+REPO_INFRA = REPO_INFRA_DIRS | REPO_INFRA_FILES
+
+
 def all_text_files():
     for base, dirs, files in os.walk(ROOT):
-        dirs[:] = [d for d in dirs if d != "__pycache__"]
+        top = os.path.abspath(base) == ROOT
+        dirs[:] = [d for d in dirs if d != "__pycache__" and not (top and d in REPO_INFRA_DIRS)]
         for f in files:
+            if top and f in REPO_INFRA_FILES:
+                continue
             yield os.path.join(base, f)
 
 
@@ -407,12 +416,12 @@ class SkillValidation(unittest.TestCase):
         self.assertEqual(name, "generating-onboarding-guides")
         self.assertRegex(name, r"^[a-z0-9-]{1,64}$")
         self.assertNotRegex(name, r"claude|anthropic")
-        desc = re.search(r"^description: >-\n((?:  .+\n?)+)", fm, re.M).group(1)
+        desc = re.search(r"^description: (.+)$", fm, re.M).group(1)
         desc = " ".join(desc.split())
         self.assertLessEqual(len(desc), 1024)
         self.assertNotRegex(desc, r"[<>]")
         self.assertIn("Use when", desc)
-        self.assertIn("allowed-tools: [Read, Grep, Glob]", fm)
+        self.assertRegex(fm, r"(?m)^allowed-tools: Read, Grep, Glob$")
         self.assertIn("owner: ACME", fm)
         self.assertIn("license: MIT", fm)
 

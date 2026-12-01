@@ -1,18 +1,16 @@
 ---
 name: generating-onboarding-guides
-description: >-
-  Builds a role-specific onboarding guide and 30-60-90 day plan from team docs, repositories, and policies, including access checklists, key contacts, and learning paths. Use when the user is onboarding a new hire or needs a structured ramp-up plan.
+description: Builds a role-specific onboarding guide and 30-60-90 day plan from team docs, repositories, and policies, including access checklists, key contacts, and learning paths. Use when the user is onboarding a new hire or needs a structured ramp-up plan.
 license: MIT
-allowed-tools: [Read, Grep, Glob]
+allowed-tools: Read, Grep, Glob
 metadata:
   version: 0.1.0
   category: HR / People Operations
   maturity: beta
   owner: ACME
   deployment: Hybrid (local docs + read-only metadata)
-  tags: [hr, claude-code, agent-skills, secure-by-default, enterprise, automation, reasoning, productivity]
-compatibility: >-
-  Claude Code 2.x; portable to Codex/Cursor via the agentskills.io SKILL.md open spec. See deployment notes; secure-by-default, least-privilege configuration.
+  tags: "hr, claude-code, agent-skills, secure-by-default, enterprise, automation, reasoning, productivity"
+compatibility: Claude Code 2.x; portable to Codex/Cursor via the agentskills.io SKILL.md open spec. See deployment notes; secure-by-default, least-privilege configuration.
 ---
 
 # Generating Onboarding Guides
